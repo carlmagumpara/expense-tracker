@@ -1,0 +1,1 @@
+export const baseURL = import.meta.env.PROD ? 'https://expenses-tracker.site/api' : 'http://localhost:8000/api';

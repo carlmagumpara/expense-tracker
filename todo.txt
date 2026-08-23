@@ -1,0 +1,6 @@
+// php artisan make:tool DeleteExpense
+// php artisan make:tool UpdateExpense
+// php artisan make:tool CreateExpenseCategory
+// php artisan make:tool GetAverageExpense
+// php artisan make:tool GetRecentExpenses
+// php artisan make:tool SearchExpenses
