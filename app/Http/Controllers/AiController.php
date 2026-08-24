@@ -22,7 +22,7 @@ class AiController extends Controller
      */
     public function store(Request $request)
     {
-        $response = (new ExpenseAgent)->prompt(
+        $response = (new ExpenseAgent('Carl'))->prompt(
             $request->message,
             provider: Lab::OpenRouter,
             model: 'deepseek/deepseek-v4-flash-0731',

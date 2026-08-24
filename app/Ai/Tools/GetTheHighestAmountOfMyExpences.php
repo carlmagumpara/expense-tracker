@@ -15,7 +15,7 @@ class GetTheHighestAmountOfMyExpences implements Tool
      */
     public function description(): Stringable|string
     {
-        return 'Gets the expense with the highest amount.';
+        return 'Get the expense with the highest amount.';
     }
 
     /**

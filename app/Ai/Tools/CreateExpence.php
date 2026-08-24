@@ -41,9 +41,6 @@ class CreateExpence implements Tool
             'payment_method' => 'Cash',
         ]);
 
-        \Log::info($category);
-        \Log::info($expense);
-
         return 'Expense created successfully.';
     }
 

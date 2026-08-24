@@ -164,7 +164,7 @@ function ExpensesPage() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <section className="flex w-full flex-col">
+      <section className="flex max-w-5xl flex-col">
         <div className="border-b border-slate-200 p-5 sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -217,8 +217,7 @@ function ExpensesPage() {
           </div>
         </div>
         <div className="flex-1 overflow-auto">
-          {/* Desktop Table */}
-          <table className="hidden w-full min-w-[650px] text-left md:table">
+          <table className="w-full text-left md:table">
             <thead className="sticky top-0 z-10 bg-slate-50">
               <tr className="border-b border-slate-200">
                 <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -238,7 +237,6 @@ function ExpensesPage() {
                 </th>
               </tr>
             </thead>
-
             <tbody className="divide-y divide-slate-100">
               {(data?.data ?? []).map((expense) => (
                 <tr
@@ -282,40 +280,6 @@ function ExpensesPage() {
               ))}
             </tbody>
           </table>
-
-          {/* Mobile Cards */}
-          <div className="divide-y divide-slate-100 md:hidden">
-            {(data?.data ?? []).map((expense) => (
-              <div
-                key={expense.id}
-                className="p-4 transition hover:bg-slate-50"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="min-w-0">
-                    <span
-                      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${
-                        categoryStyles[expense.category?.id] ?? categoryStyles[1]
-                      }`}
-                    >
-                      {expense.id} {expense.category?.name}
-                    </span>
-
-                    <h3 className="mt-2 truncate text-sm font-semibold text-slate-900">
-                      {expense.description}
-                    </h3>
-
-                    <p className="mt-1 text-xs text-slate-500">
-                      {moment(expense.created_at).format('LLL')}
-                    </p>
-                  </div>
-
-                  <p className="shrink-0 text-sm font-semibold text-slate-900">
-                    {expense.amount}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
       {isOpen && (
